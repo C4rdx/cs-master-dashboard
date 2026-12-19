@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>CS Master 1406 | داشبورد ارشد کامپیوتر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0b1020;--panel:#111a2d;--panel2:#172238;
+ --line:#26344d;--text:#e8eef8;--muted:#91a1b9;
+ --green:#46d6a0;--blue:#6ca8ff;--purple:#b49aff;
+ --yellow:#f4c76a;--red:#ff8585;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+.container{width:min(1180px,93%);margin:auto}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#0b1020ed;backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line)
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0}
+.brand{font-size:19px;font-weight:800;letter-spacing:.3px}
+.brand span{color:var(--green)}
+.navlinks{display:flex;gap:17px;overflow:auto;white-space:nowrap;font-size:12px}
+.navlinks a{color:var(--muted)}
+.hero{padding:48px 0 25px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.5;margin:8px 0}
+h2{font-size:21px;margin:0 0 15px}
+h3{font-size:16px;margin:0 0 10px}
+p{color:var(--muted);margin:7px 0}
+.sub{max-width:760px;font-size:14px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(4,1fr);margin:24px 0}
+.card,.section{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:18px
+}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:27px;margin:5px 0}
+.green{color:var(--green)}.blue{color:var(--blue)}
+.purple{color:var(--purple)}.yellow{color:var(--yellow)}
+.muted{color:var(--muted)}
+section{padding:22px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.section-head p{font-size:12px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr)}
+.tag{
+ display:inline-block;padding:3px 9px;border-radius:20px;
+ font-size:11px;background:#1d3540;color:var(--green)
+}
+.tag.warn{background:#3a3020;color:var(--yellow)}
+.tag.info{background:#202f4c;color:var(--blue)}
+.tag.danger{background:#42282d;color:var(--red)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:#b9c9df;font-weight:600}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#ffffff08}
+.note{
+ border-right:3px solid var(--yellow);padding:10px 13px;
+ background:#29271e;border-radius:8px;font-size:12px;color:#e8d8ae
+}
+.note.info{border-color:var(--blue);background:#17263d;color:#c5d9fa}
+.note.good{border-color:var(--green);background:#142c2a;color:#b9efdc}
+.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.event{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.event b{display:block;font-size:19px;margin:4px 0}
+.bar{height:13px;border-radius:20px;overflow:hidden;background:#29364b;display:flex;margin:14px 0}
+.bar .women{background:var(--purple)}
+.bar .men{background:var(--blue)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
+.checklist{display:grid;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:11px;background:var(--panel2);border-radius:10px;font-size:13px}
+.check input{accent-color:var(--green);margin-top:7px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select{
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:9px;color:var(--text);padding:9px 12px;min-width:150px
+}
+input::placeholder{color:#71829d}
+.btn{
+ background:#1b3d3a;color:var(--green);border:1px solid #286353;
+ padding:8px 13px;border-radius:9px;cursor:pointer
+}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:25px 0;color:var(--muted);font-size:12px}
+.small{font-size:11px;color:var(--muted)}
+.source{font-size:12px;margin-top:8px}
+.source a{margin-left:10px}
+.hidden{display:none!important}
+@media(max-width:800px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .three{grid-template-columns:1fr 1fr}
+ .nav{align-items:flex-start;flex-direction:column}
+ .navlinks{width:100%;padding-bottom:3px}
+}
+@media(max-width:540px){
+ .two,.three,.timeline{grid-template-columns:1fr}
+ .hero{padding-top:30px}
+ .card,.section{padding:14px}
+ .stats{gap:9px}
+ .stat strong{font-size:23px}
+}
+
+/* Responsive hardening: mobile, tablet, desktop and Telegram WebView */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+body {
+  min-width: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.container {
+  width: min(1180px, calc(100% - 32px));
+  min-width: 0;
+}
+main, section, .section, .card, .grid, .nav, .hero,
+.section-head, .event, .stat, .table-wrap {
+  min-width: 0;
+}
+img, svg, video, canvas {
+  max-width: 100%;
+}
+p, h1, h2, h3, small, strong, label, td, th, a, .tag {
+  overflow-wrap: anywhere;
+}
+.navlinks {
+  min-width: 0;
+  max-width: 100%;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.navlinks a {
+  flex: 0 0 auto;
+}
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+.table-wrap table {
+  width: 100%;
+}
+.filters {
+  min-width: 0;
+}
+.filters input {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
+}
+.filters select {
+  flex: 0 1 220px;
+  min-width: 0;
+  max-width: 100%;
+}
+.check {
+  min-width: 0;
+}
+.check input {
+  flex: 0 0 auto;
+}
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.source a {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .container {
+    width: min(100% - 28px, 760px);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nav {
+    align-items: stretch;
+  }
+}
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 120px;
+  }
+  .container {
+    width: calc(100% - 24px);
+  }
+  header {
+    position: sticky;
+    top: 0;
+  }
+  .nav {
+    gap: 8px;
+    padding: 9px 0 8px;
+  }
+  .brand {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .navlinks {
+    gap: 15px;
+    padding: 2px 0 6px;
+    font-size: 12px;
+  }
+  .hero {
+    padding: 25px 0 18px;
+  }
+  h1 {
+    font-size: clamp(25px, 7vw, 36px);
+    line-height: 1.55;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .sub {
+    font-size: 13px;
+  }
+  .card, .section {
+    padding: 13px;
+    border-radius: 14px;
+  }
+  .stats {
+    gap: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat strong {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.5;
+  }
+  .stat small {
+    font-size: 11px;
+  }
+  .two, .three, .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .section-head > * {
+    min-width: 0;
+  }
+  .event {
+    padding: 12px;
+  }
+  .event b {
+    font-size: 17px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters input, .filters select {
+    width: 100%;
+    min-width: 0;
+  }
+  .table-wrap table {
+    min-width: 520px;
+  }
+  .note {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  footer {
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat strong {
+    font-size: 23px;
+  }
+  .tag {
+    white-space: normal;
+  }
+  .brand {
+    font-size: 16px;
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <div class="brand">CS <span>MASTER</span> 1406</div>
+  <nav class="navlinks">
+   <a href="#overview">نمای کلی</a>
+   <a href="#calendar">تقویم</a>
+   <a href="#gender">آمار جنسیتی</a>
+   <a href="#rules">شرایط ثبت‌نام</a>
+   <a href="#universities">دانشگاه‌ها</a>
+   <a href="#sources">منابع</a>
+  </nav>
+ </div>
+</header>
+
+<main class="container">
+<section class="hero" id="overview">
+ <div class="eyebrow">داشبورد تحلیلی • پذیرش کارشناسی ارشد</div>
+ <h1>نقشه رقابت در<br><span class="green">مهندسی کامپیوتر</span></h1>
+ <p class="sub">
+ بررسی آمار داوطلبان، ترکیب جنسیتی، تقویم آزمون،
+ شرایط ثبت‌نام، رتبه علمی دانشگاه‌ها و ظرفیت‌های پذیرش.
+ اطلاعات با تفکیک سال، منبع و میزان اعتبار نمایش داده می‌شوند.
+ </p>
+ <div class="grid stats">
+  <div class="card stat">
+   <small>داوطلبان مهندسی کامپیوتر ۱۴۰۵</small>
+   <strong>۱۶٬۱۷۳</strong>
+   <span class="tag warn">گزارش منبع تخصصی</span>
+  </div>
+  <div class="card stat">
+   <small>خانم‌های شرکت‌کننده</small>
+   <strong class="purple">۵٬۶۹۹</strong>
+   <small>حدود ۳۵٫۲٪</small>
+  </div>
+  <div class="card stat">
+   <small>آقایان شرکت‌کننده</small>
+   <strong class="blue">۱۰٬۴۷۴</strong>
+   <small>حدود ۶۴٫۸٪</small>
+  </div>
+  <div class="card stat">
+   <small>تاریخ برگزاری آزمون ۱۴۰۶</small>
+   <strong class="green" style="font-size:20px">۱۶ و ۱۷ اردیبهشت</strong>
+   <small>طبق تقویم اعلام‌شده</small>
+  </div>
+ </div>
+ <div class="note info">
+  <b>راهنمای خواندن آمار:</b>
+  آمار داوطلبان، ظرفیت پذیرش، تعداد دانشجویان و تعداد پذیرفته‌شدگان
+  چهار شاخص متفاوت‌اند. در این داشبورد با یکدیگر مخلوط نشده‌اند.
+ </div>
+</section>
+
+<section id="calendar">
+ <div class="section">
+  <div class="section-head">
+   <div><h2>تقویم کنکور ارشد ۱۴۰۶</h2><p>مراحل مهم آزمون و پذیرش</p></div>
+   <span class="tag">سال ۱۴۰۶</span>
+  </div>
+  <div class="timeline">
+   <div class="event">
+    <small class="muted">شروع ثبت‌نام</small>
+    <b class="green">۳۰ آذر ۱۴۰۵</b>
+    <span class="tag">اعلام‌شده</span>
+   </div>
+   <div class="event">
+    <small class="muted">پایان ثبت‌نام</small>
+    <b>۶ دی ۱۴۰۵</b>
+    <span class="tag">اعلام‌شده</span>
+   </div>
+   <div class="event">
+    <small class="muted">برگزاری آزمون</small>
+    <b class="blue">۱۶ و ۱۷ اردیبهشت ۱۴۰۶</b>
+    <span class="tag">اعلام‌شده</span>
+   </div>
+   <div class="event">
+    <small class="muted">کارت ورود به جلسه</small>
+    <b>تاریخ نامشخص</b>
+    <span class="tag warn">منتظر اطلاعیه</span>
+   </div>
+   <div class="event">
+    <small class="muted">اعلام نتایج اولیه</small>
+    <b>تاریخ نامشخص</b>
+    <span class="tag warn">منتظر اطلاعیه</span>
+   </div>
+   <div class="event">
+    <small class="muted">انتخاب رشته و نتایج نهایی</small>
+    <b>تاریخ نامشخص</b>
+    <span class="tag warn">منتظر اطلاعیه</span>
+   </div>
+  </div>
+  <p class="small">تاریخ‌های اعلام‌نشده عمداً با تاریخ سال‌های قبل پر نشده‌اند.</p>
+ </div>
+</section>
+
+<section id="gender">
+ <div class="section">
+  <div class="section-head">
+   <div><h2>ترکیب جنسیتی داوطلبان</h2><p>مجموعه مهندسی کامپیوتر • سال ۱۴۰۵</p></div>
+   <span class="tag warn">منبع غیردولتی</span>
+  </div>
+  <div class="bar">
+   <div class="women" style="width:35.23%"></div>
+   <div class="men" style="width:64.77%"></div>
+  </div>
+  <div class="legend">
+   <span><i class="dot" style="background:var(--purple)"></i>خانم‌ها: ۵٬۶۹۹ نفر (۳۵٫۲٪)</span>
+   <span><i class="dot" style="background:var(--blue)"></i>آقایان: ۱۰٬۴۷۴ نفر (۶۴٫۸٪)</span>
+  </div>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card">
+    <small class="muted">آمار پذیرفته‌شدگان زن در کل آزمون ارشد ۱۴۰۴</small>
+    <h2 class="purple">۶۴٬۱۵۶ نفر</h2>
+    <p>حدود ۴۷٫۱٪ از مجموع دو گروه جنسیتی گزارش‌شده.</p>
+   </div>
+   <div class="card">
+    <small class="muted">آمار پذیرفته‌شدگان مرد در کل آزمون ارشد ۱۴۰۴</small>
+    <h2 class="blue">۷۱٬۹۷۳ نفر</h2>
+    <p>این آمار مربوط به کل رشته‌هاست، نه مهندسی کامپیوتر.</p>
+   </div>
+  </div>
+  <div class="note">
+   تعداد دقیق خانم‌های پذیرفته‌شده در مجموعه مهندسی کامپیوتر
+   به تفکیک دانشگاه و گرایش در داده‌های بررسی‌شده در دسترس نیست.
+   آمار کل آزمون را نباید به رشته کامپیوتر تعمیم داد.
+  </div>
+ </div>
+</section>
+
+<section id="rules">
+ <div class="section">
+  <div class="section-head">
+   <div><h2>شرایط ثبت‌نام و شرکت در آزمون</h2><p>راهنمای اولیه داوطلبان ۱۴۰۶</p></div>
+   <span class="tag info">نیازمند تطبیق با دفترچه نهایی</span>
+  </div>
+  <div class="note good">
+   <b>پاسخ مهم برای دانشجویان ترم ششم:</b>
+   شماره ترم به‌تنهایی مانع شرکت نیست. اگر طبق ضوابط،
+   حداکثر تا ۳۱ شهریور ۱۴۰۶ فارغ‌التحصیل شوی،
+   امکان شرکت به‌عنوان دانشجوی سال آخر وجود دارد.
+  </div>
+  <h3 style="margin-top:20px">شرایط اصلی</h3>
+  <div class="checklist">
+   <label class="check"><input type="checkbox"> داشتن مدرک کارشناسی معتبر یا دانشجوی سال آخر واجد شرایط بودن.</label>
+   <label class="check"><input type="checkbox"> فارغ‌التحصیلی تا مهلت مقرر برای دانشجویان سال آخر.</label>
+   <label class="check"><input type="checkbox"> درج معدل صحیح و اطلاعات تحصیلی مطابق تأیید دانشگاه.</label>
+   <label class="check"><input type="checkbox"> بررسی وضعیت نظام وظیفه برای داوطلبان مرد.</label>
+   <label class="check"><input type="checkbox"> بررسی شرایط انصراف، محرومیت و محدودیت‌های احتمالی قبولی سال قبل.</label>
+   <label class="check"><input type="checkbox"> آماده‌سازی عکس و اطلاعات هویتی برای فرم اینترنتی.</label>
+  </div>
+  <p class="small">این چک‌باکس‌ها برای پیگیری شخصی هستند و وضعیت رسمی ثبت‌نام را کنترل نمی‌کنند.</p>
+  <div class="note" style="margin-top:15px">
+   ضوابط معدل، مدارک خاص، شرایط نظام وظیفه و محدودیت‌های آموزشی
+   باید با دفترچه راهنمای ثبت‌نام ۱۴۰۶ تطبیق داده شوند.
+  </div>
+ </div>
+</section>
+
+<section id="universities">
+ <div class="section">
+  <div class="section-head">
+   <div><h2>رتبه علمی دانشگاه‌ها در مهندسی کامپیوتر</h2><p>رتبه‌بندی موضوعی EduRank • ۲۰۲۶</p></div>
+   <span class="tag">رتبه رشته، نه رتبه کلی دانشگاه</span>
+  </div>
+  <div class="filters">
+   <input id="univSearch" placeholder="جست‌وجوی دانشگاه..." oninput="filterUniversities()">
+   <select id="rankFilter" onchange="filterUniversities()">
+    <option value="all">همه دانشگاه‌ها</option>
+    <option value="top5">پنج دانشگاه اول</option>
+    <option value="top10">ده دانشگاه اول</option>
+   </select>
+  </div>
+  <div class="table-wrap">
+   <table id="univTable">
+    <thead><tr><th>رتبه ایران</th><th>دانشگاه</th><th>رتبه آسیا</th><th>رتبه جهان</th></tr></thead>
+    <tbody>
+     <tr><td>۱</td><td>صنعتی شریف</td><td>۶۵</td><td>۱۹۵</td></tr>
+     <tr><td>۲</td><td>دانشگاه تهران</td><td>۶۹</td><td>۲۱۴</td></tr>
+     <tr><td>۳</td><td>صنعتی امیرکبیر</td><td>۱۱۵</td><td>۳۷۵</td></tr>
+     <tr><td>۴</td><td>شهید بهشتی</td><td>۱۳۶</td><td>۴۳۰</td></tr>
+     <tr><td>۵</td><td>علم و صنعت ایران</td><td>۱۳۷</td><td>۴۳۵</td></tr>
+     <tr><td>۶</td><td>شیراز</td><td>۳۳۳</td><td>۸۸۹</td></tr>
+     <tr><td>۷</td><td>خواجه‌نصیر</td><td>۳۴۹</td><td>۹۲۵</td></tr>
+     <tr><td>۸</td><td>تبریز</td><td>۳۷۹</td><td>۹۸۲</td></tr>
+     <tr><td>۹</td><td>صنعتی اصفهان</td><td>۴۱۰</td><td>۱۰۳۸</td></tr>
+     <tr><td>۱۰</td><td>فردوسی مشهد</td><td>۴۳۷</td><td>۱۰۹۹</td></tr>
+     <tr><td>۱۱</td><td>تربیت مدرس</td><td>۴۷۶</td><td>۱۱۷۸</td></tr>
+     <tr><td>۱۲</td><td>صنعتی نوشیروانی بابل</td><td>۴۹۵</td><td>۱۲۱۸</td></tr>
+     <tr><td>۲۸</td><td>تربیت دبیر شهید رجایی</td><td>۹۴۶</td><td>۲۰۲۸</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="small">این جدول گزیده‌ای از رتبه‌بندی است؛ رتبه پژوهشی معیار قطعی کیفیت آموزشی یا شانس قبولی نیست.</p>
+ </div>
+</section>
+
+<section id="capacity">
+ <div class="section">
+  <h2>ظرفیت کارشناسی و ارشد؛ دو مقطع متفاوت</h2>
+  <div class="grid two">
+   <div class="card">
+    <span class="tag info">کارشناسی ۱۴۰۵</span>
+    <h3 style="margin-top:10px">نمونه ظرفیت‌های روزانه</h3>
+    <div class="table-wrap">
+     <table>
+      <thead><tr><th>دانشگاه</th><th>ظرفیت روزانه</th></tr></thead>
+      <tbody>
+       <tr><td>صنعتی شریف</td><td>۱۲۰</td></tr>
+       <tr><td>صنعتی امیرکبیر</td><td>۶۵</td></tr>
+       <tr><td>علم و صنعت</td><td>۶۰</td></tr>
+       <tr><td>شهید بهشتی</td><td>۸۵</td></tr>
+       <tr><td>خواجه‌نصیر</td><td>۳۵</td></tr>
+       <tr><td>تبریز</td><td>۷۲</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="small">نمونه استخراج‌شده از کدرشته‌محل‌های دفترچه؛ نه مجموع تمام دوره‌ها.</p>
+   </div>
+   <div class="card">
+    <span class="tag warn">ارشد ۱۴۰۴</span>
+    <h3 style="margin-top:10px">ظرفیت تجمیعی گزارش‌شده</h3>
+    <div class="table-wrap">
+     <table>
+      <thead><tr><th>مجموعه دانشگاه‌ها</th><th>ظرفیت</th></tr></thead>
+      <tbody>
+       <tr><td>تهران + شریف</td><td>۱۹۰</td></tr>
+       <tr><td>سه دانشگاه برتر تهران</td><td>۲۵۵</td></tr>
+       <tr><td>پنج دانشگاه برتر تهران</td><td>۳۸۱</td></tr>
+       <tr><td>هفت دانشگاه برتر تهران</td><td>۴۶۵</td></tr>
+       <tr><td>۱۳ دانشگاه منتخب</td><td>۷۲۱</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="small">روزانه و نوبت دوم؛ ارقام تجمیعی‌اند، نه ظرفیت مستقل هر دانشگاه.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="population">
+ <div class="section">
+  <h2>جمعیت دانشجویی کشور</h2>
+  <div class="grid three">
+   <div class="card">
+    <small class="muted">دانشجویان مهندسی کامپیوتر کشور</small>
+    <h2 class="green">۱۷٬۱۰۷</h2>
+    <small>سال تحصیلی ۱۴۰۴–۱۴۰۵</small>
+   </div>
+   <div class="card">
+    <small class="muted">کل دانشجویان دانشگاه تهران</small>
+    <h2>۲۲٬۶۶۲</h2>
+   </div>
+   <div class="card">
+    <small class="muted">کل دانشجویان صنعتی شریف</small>
+    <h2>۴٬۲۳۳</h2>
+   </div>
+  </div>
+  <div class="note info">
+   تعداد دانشجویان مهندسی کامپیوتر در کشور، موجودی دانشجویان در حال تحصیل است؛
+   تعداد ورودی سالانه یا داوطلبان ارشد نیست.
+  </div>
+ </div>
+</section>
+
+<section id="sources">
+ <div class="section">
+  <h2>منابع و مراجع</h2>
+  <p>برای بررسی نهایی شرایط و تاریخ‌ها، اولویت با اطلاعیه‌های رسمی سازمان سنجش است.</p>
+  <div class="source">
+   <a href="https://www.sanjesh.org/" target="_blank">سازمان سنجش آموزش کشور ↗</a>
+   <a href="https://edurank.org/engineering/computer/ir/" target="_blank">EduRank – Computer Engineering ↗</a>
+   <a href="https://www.scimagoir.com/rankings.php?sector=Higher+educ.&country=IRN" target="_blank">SCImago Institutions Rankings ↗</a>
+   <a href="https://irangaah.com/" target="_blank">ایران‌گاه – داده‌های دانشجویی ↗</a>
+   <a href="https://cshub.ir/" target="_blank">CSHub – آمار کنکور کامپیوتر ↗</a>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+  <h3>سطح اعتبار داده‌ها</h3>
+  <p><span class="tag">رسمی</span> اطلاعیه یا دفترچه سازمان سنجش</p>
+  <p><span class="tag warn">گزارش ثانویه</span> استخراج یا گزارش یک مؤسسه غیردولتی</p>
+  <p><span class="tag info">پژوهشی</span> رتبه‌بندی دانشگاه‌ها بر اساس روش‌شناسی ناشر</p>
+  <p class="small">آخرین بازبینی محتوایی: آذر ۱۴۰۵. قبل از اقدام ثبت‌نامی، دفترچه همان سال را ملاک نهایی قرار دهید.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <b>CS MASTER 1406</b> — داشبورد اطلاعات و تحلیل کنکور ارشد مهندسی کامپیوتر
+  <br>این داشبورد ابزار اطلاع‌رسانی است و جایگزین دفترچه رسمی سازمان سنجش نیست.
+ </div>
+</footer>
+
+<script>
+function filterUniversities(){
+ const q=document.getElementById('univSearch').value.trim().toLowerCase();
+ const f=document.getElementById('rankFilter').value;
+ document.querySelectorAll('#univTable tbody tr').forEach(row=>{
+  const rank=parseInt(row.cells[0].innerText.replace(/[^\d]/g,''),10);
+  const matchName=row.cells[1].innerText.toLowerCase().includes(q);
+  const matchRank=f==='all'||(f==='top5'&&rank<=5)||(f==='top10'&&rank<=10);
+  row.classList.toggle('hidden',!(matchName&&matchRank));
+ });
+}
+</script>
+</body>
+</html>
